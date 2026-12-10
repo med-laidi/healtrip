@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
-
+SECRET_KEY = os.getenv("DJANGO_SECRET_KEY")
 # SECURITY WARNING: keep the secret key used in production secret!
 DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
@@ -18,7 +18,6 @@ ALLOWED_HOSTS = os.getenv("DJANGO_ALLOWED_HOSTS", "").split(",")
 if not DEBUG and not ALLOWED_HOSTS:
     raise ValueError("DJANGO_ALLOWED_HOSTS is required in production")
 
-ALLOWED_HOSTS = []
 
 
 # Application definition
